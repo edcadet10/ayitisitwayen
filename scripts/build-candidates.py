@@ -46,6 +46,17 @@ def safe_url(value):
 def load():
     registry = json.loads((ROOT / 'data/candidates/registry.json').read_text(encoding='utf-8'))
     enrichment = json.loads((ROOT / 'data/candidates/enrichment.json').read_text(encoding='utf-8'))
+    published = json.loads((ROOT / 'data/candidates/ale-vote-portraits.json').read_text(encoding='utf-8'))
+    for person in registry['candidates'] + registry.get('retained_candidates', []):
+        record = published['profiles'].get(person['id'])
+        if not record:
+            continue
+        assert person['office'] == 'president' and record['name'] == person['name']
+        asset = '/assets/candidates/ale-vote/' + person['id'] + '.jpg'
+        assert hashlib.sha256((ROOT / asset.lstrip('/')).read_bytes()).hexdigest() == record['sha256']
+        assert safe_url(record['source']).startswith('https://alevote.com/#k-')
+        entry = enrichment['profiles'].setdefault(person['id'], {'source_ids': []})
+        entry['ale_vote'] = {'path': asset, 'source': record['source']}
     history = json.loads((ROOT / 'data/candidates/history-index.json').read_text(encoding='utf-8'))
     for source_id, source in history['publications'].items():
         assert source_id not in enrichment['publications']
@@ -126,7 +137,13 @@ def load():
     return registry, enrichment
 
 def portrait(person, enrichment, lang, hero=False):
-    image=enrichment['profiles'].get(person['id'],{}).get('portrait')
+    entry = enrichment['profiles'].get(person['id'], {})
+    if entry.get('ale_vote'):
+        path = esc(entry['ale_vote']['path'], quote=True)
+        alt = esc(t('ale_vote_alt', lang).format(name=person['name']), quote=True)
+        loading = 'fetchpriority="high"' if hero else 'loading="lazy"'
+        return f'<img src="{path}" alt="{alt}" width="600" height="600" {loading} decoding="async">'
+    image=entry.get('portrait')
     if image:
         path=esc(image['path'],quote=True)
         # Lazy gallery images load only when visible; a noscript copy preserves native access.
@@ -148,14 +165,18 @@ def shell(lang,title,description,path,body,profile=False,metadata=None):
     if metadata:structured.update(metadata)
     preview_image=structured.get('about',{}).get('image') or SITE+'/logo.png'
     preview_alt=structured.get('about',{}).get('name','Ayiti Sitwayen') if preview_image!=SITE+'/logo.png' else 'Ayiti Sitwayen'
-    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Ayiti Sitwayen</title><meta name="description" content="{esc(description,quote=True)}"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:type" content="website"><meta property="og:image" content="{esc(preview_image,quote=True)}"><meta property="og:image:alt" content="{esc(preview_alt,quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{esc(preview_image,quote=True)}"><meta name="twitter:image:alt" content="{esc(preview_alt,quote=True)}"><link rel="canonical" href="{SITE}{path}"><link rel="alternate" hreflang="ht" href="{SITE}{ht}"><link rel="alternate" hreflang="en" href="{SITE}{en}"><link rel="alternate" hreflang="x-default" href="{SITE}{ht}"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css?v=3"><link rel="stylesheet" href="/theme.css?v=3"><link rel="stylesheet" href="/candidate-directory.css?v=10"><script type="application/ld+json">{compact(structured)}</script></head><body class="candidate-site"><a class="skip-link" href="#kontni">{label('skip',lang)}</a><nav class="navbar"><div class="container"><a class="nav-brand" href="{prefix(lang)}"><img src="/logo.webp" class="logo" alt="Ayiti Sitwayen" width="300" height="200"></a><button class="nav-toggle" aria-label="{label('menu',lang)}" aria-expanded="false" aria-controls="navLinks">☰</button><div class="nav-links" id="navLinks">{nav}<a class="lang-switch" href="{alternate}" lang="{'en' if lang=='ht' else 'ht'}">{'EN' if lang=='ht' else 'HT'}</a></div></div></nav>{body}<footer class="candidate-footer container"><a href="{prefix(lang)}">Ayiti Sitwayen</a><p>{label('independent',lang)}</p><a href="{prefix(lang)}about.html#contact">{label('correction',lang)}</a></footer><script type="application/json" id="candidate-copy">{compact({key:value[lang] for key,value in COPY.items()})}</script><script src="/candidate-common.js?v=6" defer></script><script src="/candidate-{'web' if profile else 'directory'}.js?v={'6' if profile else '8'}" defer></script></body></html>'''
+    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | Ayiti Sitwayen</title><meta name="description" content="{esc(description,quote=True)}"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="{esc(title,quote=True)}"><meta property="og:description" content="{esc(description,quote=True)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:type" content="website"><meta property="og:image" content="{esc(preview_image,quote=True)}"><meta property="og:image:alt" content="{esc(preview_alt,quote=True)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{esc(preview_image,quote=True)}"><meta name="twitter:image:alt" content="{esc(preview_alt,quote=True)}"><link rel="canonical" href="{SITE}{path}"><link rel="alternate" hreflang="ht" href="{SITE}{ht}"><link rel="alternate" hreflang="en" href="{SITE}{en}"><link rel="alternate" hreflang="x-default" href="{SITE}{ht}"><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/styles.css?v=3"><link rel="stylesheet" href="/theme.css?v=3"><link rel="stylesheet" href="/candidate-directory.css?v=10"><script type="application/ld+json">{compact(structured)}</script></head><body class="candidate-site"><a class="skip-link" href="#kontni">{label('skip',lang)}</a><nav class="navbar"><div class="container"><a class="nav-brand" href="{prefix(lang)}"><img src="/logo.webp" class="logo" alt="Ayiti Sitwayen" width="300" height="200"></a><button class="nav-toggle" aria-label="{label('menu',lang)}" aria-expanded="false" aria-controls="navLinks">☰</button><div class="nav-links" id="navLinks">{nav}<a class="lang-switch" href="{alternate}" lang="{'en' if lang=='ht' else 'ht'}">{'EN' if lang=='ht' else 'HT'}</a></div></div></nav>{body}<footer class="candidate-footer container"><a href="{prefix(lang)}">Ayiti Sitwayen</a><p>{label('independent',lang)}</p><a href="{prefix(lang)}about.html#contact">{label('correction',lang)}</a></footer><script type="application/json" id="candidate-copy">{compact({key:value[lang] for key,value in COPY.items()})}</script><script src="/candidate-common.js?v=6" defer></script><script src="/candidate-{'web' if profile else 'directory'}.js?v={'6' if profile else '9'}" defer></script></body></html>'''
 
 POSITION_KEYS={'Titulaire':'titulaire','1er Adjoint':'first_deputy','2ème Adjoint':'second_deputy','3ème Adjoint':'third_deputy','4ème Adjoint':'fourth_deputy','5ème Adjoint':'fifth_deputy','6ème Adjoint':'sixth_deputy','7ème Adjoint':'seventh_deputy','8ème Adjoint':'eighth_deputy'}
 def registration_position(person,lang):return t(POSITION_KEYS[person['position']],lang) if person['position'] in POSITION_KEYS else person['position']
 
 def card(person,enrichment,lang):
-    image=enrichment['profiles'].get(person['id'],{}).get('portrait')
+    entry=enrichment['profiles'].get(person['id'],{})
+    image=entry.get('portrait')
     credit=f'<p class="candidate-card-photo-credit">{label("photo_credit",lang)}: {esc(image["credit"])}</p>' if image else ''
+    if entry.get('ale_vote'):
+        caption = label('ale_vote_caption' if image else 'ale_vote_unconfirmed', lang)
+        credit = f'<p class="candidate-card-photo-credit">{caption}</p>'
     names=[alias['name'] for alias in enrichment['profiles'].get(person['id'],{}).get('name_variants',[])]
     aliases='<p class="candidate-card-alias">'+label('names_in_sources',lang)+': '+esc(' · '.join(names))+'</p>' if names else ''
     return f'''<article class="candidate-card"><a class="candidate-card-link" href="{profile_url(person,lang)}#information-web" aria-label="{esc(person['name'],quote=True)} — {label('view_web',lang)}"><div class="candidate-photo">{portrait(person,enrichment,lang)}<span class="photo-open" aria-hidden="true">↗</span></div>{credit}<div class="candidate-card-info"><p class="candidate-card-office">{label(person['office'],lang)} · {esc(person['party'])}</p><h2>{esc(person['name'])}</h2>{aliases}<p class="candidate-card-place">{esc(' · '.join(person['locality']))}</p><p class="candidate-card-position">{label('position',lang)}: {esc(registration_position(person,lang))}</p><span class="candidate-status">{label(person['status'],lang)}</span><span class="candidate-card-cta">{label('view_web',lang)} <span aria-hidden="true">↗</span></span></div></a></article>'''
@@ -277,6 +298,15 @@ def profile_page(lang,person,registry,enrichment):
     image=entry.get('portrait');credit=''
     if image:
         credit=f'<p class="candidate-photo-credit">{label("photo_credit",lang)}: <a href="{esc(safe_url(image["source_url"]),quote=True)}" target="_blank" rel="noopener noreferrer">{esc(image["credit"])}</a> · {esc(image["context"][lang])}</p>'
+    if entry.get('ale_vote'):
+        item = entry['ale_vote']
+        link = f'<a href="{esc(item["source"], quote=True)}" rel="noreferrer">Ale Vote</a>'
+        note = label('ale_vote_note' if image else 'ale_vote_identity_note', lang)
+        credit = f'<p class="candidate-photo-credit">{label("ale_vote_publisher",lang)} {link}. {note}</p>'
+        if image:
+            credit += (f'<p class="candidate-photo-credit"><a href="{esc(image["path"], quote=True)}">'
+                       f'{label("ale_vote_verified_photo",lang)}</a> · '
+                       f'<a href="{esc(image["source_url"], quote=True)}">{esc(image["credit"])}</a></p>')
     name_variants=entry.get('name_variants',[])
     named_sources={source['id']:source for source in sources}
     alias_links=' · '.join(f'<a href="{esc(named_sources[alias["source_id"]]["url"],quote=True)}" target="_blank" rel="noopener noreferrer">{esc(alias["name"])}</a>' for alias in name_variants)
@@ -322,6 +352,9 @@ def outputs(registry,enrichment):
     for p in registry['candidates']:
         image=enrichment['profiles'].get(p['id'],{}).get('portrait')
         catalog.append({**{key:p[key] for key in ['id','name','office','party','locality','position','status']},**({'name_variants':[alias['name'] for alias in enrichment['profiles'][p['id']]['name_variants']]} if enrichment['profiles'].get(p['id'],{}).get('name_variants') else {}),'initials':p['given_name'][0]+p['surname'][0],'portrait':{'path':image['path'],'position':image.get('position','50% 50%'),'variants':image['variants'],'sizes':PORTRAIT_SIZES,'credit':image['credit']} if image else None})
+        published = enrichment['profiles'].get(p['id'], {}).get('ale_vote')
+        if published:
+            catalog[-1]['ale_vote'] = published['path']
     yield ROOT/'data/candidate-public/catalog.json',compact({'reviewed_at':registry['reviewed_at'],'candidates':catalog})
     for office in OFFICES.values():
         yield ROOT/f'data/candidate-public/catalog-{office}.json',compact({'reviewed_at':registry['reviewed_at'],'candidates':[row for row in catalog if row['office']==office]})

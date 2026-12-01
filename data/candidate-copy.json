@@ -1,4 +1,32 @@
 {
+  "ale_vote_alt": {
+    "ht": "Pòtrè Ale Vote pibliye sou non {name}",
+    "en": "Portrait published by Ale Vote under the name {name}"
+  },
+  "ale_vote_caption": {
+    "ht": "Pòtrè Ale Vote · Sous orijinal la poko konfime",
+    "en": "Ale Vote portrait · Original source unconfirmed"
+  },
+  "ale_vote_unconfirmed": {
+    "ht": "Pòtrè Ale Vote · Idantite poko konfime",
+    "en": "Ale Vote portrait · Identity unconfirmed"
+  },
+  "ale_vote_publisher": {
+    "ht": "Pòtrè a soti sou",
+    "en": "Portrait published by"
+  },
+  "ale_vote_note": {
+    "ht": "Nou poko jwenn sous orijinal pòtrè sa a.",
+    "en": "We have yet to trace this portrait to its original source."
+  },
+  "ale_vote_identity_note": {
+    "ht": "Ale Vote mete pòtrè a sou non kandida sa a. Nou poko verifye idantite moun ki nan imaj sa a.",
+    "en": "Ale Vote lists this portrait under the candidate’s name. We have yet to verify the identity of the person pictured."
+  },
+  "ale_vote_verified_photo": {
+    "ht": "Gade foto Ayiti Sitwayen verifye a",
+    "en": "View the photo verified by Ayiti Sitwayen"
+  },
   "brand": {
     "ht": "Ayiti Sitwayen",
     "en": "Ayiti Sitwayen"

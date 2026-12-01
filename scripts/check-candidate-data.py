@@ -13,6 +13,24 @@ builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 class CandidateDataChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):cls.registry,cls.enrichment=builder.load()
+    def test_publisher_portraits_keep_their_original_attribution(self):
+        records=json.loads((ROOT/'data/candidates/ale-vote-portraits.json').read_text(encoding='utf-8'))['profiles']
+        people={p['id']:p for p in self.registry['candidates']+self.registry.get('retained_candidates',[])}
+        self.assertEqual(len({r['sha256'] for r in records.values()}),len(records))
+        for ident,record in records.items():
+            person=people[ident]
+            entry=self.enrichment['profiles'][ident]
+            self.assertEqual(record['name'],person['name'])
+            self.assertEqual(entry['ale_vote']['source'],record['source'])
+            for lang in ('ht','en'):
+                profile=builder.profile_page(lang,person,self.registry,self.enrichment)
+                self.assertIn(entry['ale_vote']['path'],profile)
+                self.assertIn(record['source'],profile)
+                if entry.get('portrait'):
+                    self.assertIn(entry['portrait']['source_url'],profile)
+                else:
+                    self.assertIn(builder.t('ale_vote_identity_note',lang),profile)
+                    self.assertNotIn(builder.SITE+entry['ale_vote']['path'],profile)
     def test_office_counts_and_source_uniqueness(self):
         self.assertEqual(self.registry['total'],sum(self.registry['office_counts'].values()))
         fingerprints=[p['source_fingerprint'] for p in self.registry['candidates']]
