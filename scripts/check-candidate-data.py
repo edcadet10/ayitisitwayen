@@ -26,6 +26,9 @@ class CandidateDataChecks(unittest.TestCase):
                 profile=builder.profile_page(lang,person,self.registry,self.enrichment)
                 self.assertIn(entry['ale_vote']['path'],profile)
                 self.assertIn(record['source'],profile)
+                if record.get('reference_photo'):
+                    self.assertIn(record['reference_photo']['url'],profile)
+                    self.assertIn(builder.t('ale_vote_reference',lang),profile)
                 if entry.get('portrait'):
                     self.assertIn(entry['portrait']['source_url'],profile)
                 else:

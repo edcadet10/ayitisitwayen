@@ -4,8 +4,12 @@
     "en": "Portrait published by Ale Vote under the name {name}"
   },
   "ale_vote_caption": {
-    "ht": "Pòtrè Ale Vote · Sous orijinal la poko konfime",
-    "en": "Ale Vote portrait · Original source unconfirmed"
+    "ht": "Pòtrè Ale Vote",
+    "en": "Ale Vote portrait"
+  },
+  "ale_vote_reference": {
+    "ht": "Yon lòt vèsyon foto a parèt sou",
+    "en": "Another version of this photograph appears in"
   },
   "ale_vote_unconfirmed": {
     "ht": "Pòtrè Ale Vote · Idantite poko konfime",

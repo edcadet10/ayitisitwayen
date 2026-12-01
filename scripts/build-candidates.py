@@ -57,6 +57,12 @@ def load():
         assert safe_url(record['source']).startswith('https://alevote.com/#k-')
         entry = enrichment['profiles'].setdefault(person['id'], {'source_ids': []})
         entry['ale_vote'] = {'path': asset, 'source': record['source']}
+        if 'reference_photo' in record:
+            reference = record['reference_photo']
+            safe_url(reference['url'])
+            if 'license_url' in reference:
+                safe_url(reference['license_url'])
+            entry['ale_vote']['reference_photo'] = reference
     history = json.loads((ROOT / 'data/candidates/history-index.json').read_text(encoding='utf-8'))
     for source_id, source in history['publications'].items():
         assert source_id not in enrichment['publications']
@@ -302,6 +308,11 @@ def profile_page(lang,person,registry,enrichment):
         item = entry['ale_vote']
         link = f'<a href="{esc(item["source"], quote=True)}" rel="noreferrer">Ale Vote</a>'
         note = label('ale_vote_note' if image else 'ale_vote_identity_note', lang)
+        if reference := item.get('reference_photo'):
+            note = (label('ale_vote_reference',lang) + ' '
+                    + f'<a href="{esc(reference["url"],quote=True)}">{esc(reference["credit"])}</a>.')
+            if reference.get('license_url'):
+                note += f' <a href="{esc(reference["license_url"],quote=True)}">{esc(reference["license"])}</a>.'
         credit = f'<p class="candidate-photo-credit">{label("ale_vote_publisher",lang)} {link}. {note}</p>'
         if image:
             credit += (f'<p class="candidate-photo-credit"><a href="{esc(image["path"], quote=True)}">'

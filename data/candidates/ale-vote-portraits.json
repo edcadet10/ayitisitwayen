@@ -14,7 +14,11 @@
       "published_name": "Lucien Olivier Barrau",
       "source": "https://alevote.com/#k-lucien-olivier-barrau",
       "original_url": "https://hhbyqxluadrhnogpeiuh.supabase.co/storage/v1/object/public/site-photos/ca034bce5a0136a80412b3784fa8597e17c111c9.jpg",
-      "sha256": "ecd30123bb7998cbf603e890fac8c60d774ab985bfd31eefd092165a685748d1"
+      "sha256": "ecd30123bb7998cbf603e890fac8c60d774ab985bfd31eefd092165a685748d1",
+      "reference_photo": {
+        "url": "https://www.juno7.ht/olivier-barrau-presidentielle-securite-education-emploi/",
+        "credit": "Juno7"
+      }
     },
     "c-eafa5d1131725d7384c9": {
       "name": "KELY C. BASTIEN",
@@ -28,14 +32,22 @@
       "published_name": "Gary Bodeau",
       "source": "https://alevote.com/#k-gary-bodeau",
       "original_url": "https://hhbyqxluadrhnogpeiuh.supabase.co/storage/v1/object/public/site-photos/fef948efe7ea71d2b41dec6e45df3c6d995d0ff0.jpg",
-      "sha256": "4cdeef5ba117defcfded6598a5fa1b3452b1e1accb6bf138342e0bc684a3c153"
+      "sha256": "4cdeef5ba117defcfded6598a5fa1b3452b1e1accb6bf138342e0bc684a3c153",
+      "reference_photo": {
+        "url": "https://www.juno7.ht/gary-bodeau-depot-candidature-29-octobre-2026/",
+        "credit": "Juno7"
+      }
     },
     "c-792c5ce25dbb58bfa7d9": {
       "name": "JUDE CELESTIN",
       "published_name": "Jude Celestin",
       "source": "https://alevote.com/#k-jude-celestin",
       "original_url": "https://hhbyqxluadrhnogpeiuh.supabase.co/storage/v1/object/public/site-photos/4e51ac377711f39531d8fafeb8f8454b0d91de28.jpg",
-      "sha256": "025799073a3b6a5a104d6eb4ca4aa24f610fc2ca9e193b4de8559341069421d0"
+      "sha256": "025799073a3b6a5a104d6eb4ca4aa24f610fc2ca9e193b4de8559341069421d0",
+      "reference_photo": {
+        "url": "https://beta.lenouvelliste.com/article/273799/a?lang=fr",
+        "credit": "Le Nouvelliste"
+      }
     },
     "c-89917a3266b65e969c3d": {
       "name": "LUCMANNE DELILLE",
@@ -84,7 +96,13 @@
       "published_name": "Jude Elie",
       "source": "https://alevote.com/#k-jude-elie",
       "original_url": "https://hhbyqxluadrhnogpeiuh.supabase.co/storage/v1/object/public/site-photos/faf9a2ee282bd0e7e35d25acf83364f62e75331d.jpg",
-      "sha256": "66f351ab949fa48fccf000774bfdddcd4d40a1d709e110c0113a682bfec652cc"
+      "sha256": "66f351ab949fa48fccf000774bfdddcd4d40a1d709e110c0113a682bfec652cc",
+      "reference_photo": {
+        "url": "https://commons.wikimedia.org/wiki/File:Jude_Elie_Photo_Wikipedia.jpg",
+        "credit": "ElieJude · Wikimedia Commons, 2023",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "license": "CC BY-SA 4.0"
+      }
     },
     "c-e8698b3339a756e88e60": {
       "name": "ETZER S. EMILE",
@@ -126,7 +144,11 @@
       "published_name": "Claude Joseph",
       "source": "https://alevote.com/#k-claude-joseph",
       "original_url": "https://hhbyqxluadrhnogpeiuh.supabase.co/storage/v1/object/public/site-photos/5659c0a6eae0a9b9ae8db3e8de2f9b238f3c1305.jpg",
-      "sha256": "304e14f9f950645079f9df858acc3d32b0e445ca6c422ab271d9814713e6da54"
+      "sha256": "304e14f9f950645079f9df858acc3d32b0e445ca6c422ab271d9814713e6da54",
+      "reference_photo": {
+        "url": "https://www.juno7.ht/claude-joseph-candidat-ede-presidentielle-haiti/",
+        "credit": "Juno7"
+      }
     },
     "c-e0b68eca43eb5b8cb369": {
       "name": "MAXO JOSEPH",
@@ -140,14 +162,22 @@
       "published_name": "Wilner Joseph",
       "source": "https://alevote.com/#k-wilner-joseph",
       "original_url": "https://hhbyqxluadrhnogpeiuh.supabase.co/storage/v1/object/public/site-photos/7ceeb94bcfc1975815df80588f58dfb452325f8f.jpg",
-      "sha256": "579c5d9a3a0814c8b2c20e90c0d33819d6b1665704d57f85a4fdca6d979cbf5d"
+      "sha256": "579c5d9a3a0814c8b2c20e90c0d33819d6b1665704d57f85a4fdca6d979cbf5d",
+      "reference_photo": {
+        "url": "https://lenouvelliste.com/article/272443/wilner-joseph-presents-himself-as-the-candidate-of-national-reconciliation",
+        "credit": "Le Nouvelliste"
+      }
     },
     "c-20a19b185cd2557e8e12": {
       "name": "HANS JACQUES LUDWIG JOSEPH",
       "published_name": "Hans Jacques Ludwig Joseph",
       "source": "https://alevote.com/#k-hans-jacques-ludwig-joseph",
       "original_url": "https://hhbyqxluadrhnogpeiuh.supabase.co/storage/v1/object/public/site-photos/499180b631fda8f480df56a1ed88fd0437817424.jpg",
-      "sha256": "0943bb573d2d93e7a2262e7a4a839193349672a5f3f461c4471e020dbb8706f6"
+      "sha256": "0943bb573d2d93e7a2262e7a4a839193349672a5f3f461c4471e020dbb8706f6",
+      "reference_photo": {
+        "url": "https://www.juno7.ht/hans-jacques-ludwig-joseph-presidentielle-2027/",
+        "credit": "Juno7"
+      }
     },
     "c-8cc27cd6c9bb5f41a143": {
       "name": "JACKY LUMARQUE",
@@ -196,7 +226,11 @@
       "published_name": "Jocelerme Privert",
       "source": "https://alevote.com/#k-jocelerme-privert",
       "original_url": "https://hhbyqxluadrhnogpeiuh.supabase.co/storage/v1/object/public/site-photos/0cdea1ff0d9ee6ac77c976617d30cd5bea9d1c81.jpg",
-      "sha256": "5c99c7b7f7088c56c038a08954e8878687060cb38da1bb3e9e9171b7c7c88965"
+      "sha256": "5c99c7b7f7088c56c038a08954e8878687060cb38da1bb3e9e9171b7c7c88965",
+      "reference_photo": {
+        "url": "https://www.juno7.ht/jocelerme-privert-candidature-presidence-ayiti-transfome/",
+        "credit": "Juno7"
+      }
     },
     "c-a8679d21107058f5bc35": {
       "name": "JEAN CLARENS RENOIS",
