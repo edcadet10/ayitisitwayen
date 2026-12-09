@@ -6,7 +6,34 @@
   "calendar": {
     "published_at": "2026-10-28",
     "url": "https://cephaiti.ht/wp-content/uploads/2026/10/CALENDRIER-ACTUALISE-2026-2027.pdf",
-    "announcement": "https://cephaiti.ht/publication-du-calendrier-electoral-actualise/"
+    "announcement": "https://cephaiti.ht/publication-du-calendrier-electoral-actualise/",
+    "candidate_amendment": {
+      "published_at": "2026-12-01",
+      "url": "https://cephaiti.ht/wp-content/uploads/2026/12/MODIFICATIONS-CALENDRIER-ELECTORAL.pdf",
+      "announcement": "https://cephaiti.ht/modification-de-certaines-echeances-du-calendrier-electoral-a-la-suite-de-la-prorogation-du-delai-de-depot-des-pieces-des-candidats/",
+      "label": {
+        "ht": "Modifikasyon kalandriye kandida yo (KEP)",
+        "en": "CEP amendment to the candidate calendar"
+      }
+    },
+    "candidate_submission_notice": {
+      "published_at": "2026-12-08",
+      "url": "https://cephaiti.ht/toute-candidature-saisie-doit-obligatoirement-etre-soumise-sur-la-plateforme-dinscription-en-ligne/",
+      "label": {
+        "ht": "Klarifikasyon KEP sou soumèt kandidati",
+        "en": "CEP clarification on submitting applications"
+      },
+      "notes": {
+        "ht": [
+          "Peryòd pou antre nouvo kandidati pou prezidan, senatè ak depite a fini. Si dosye w deja antre nan sistèm nan, ou gen jiska 10 desanm 2026 a 11:59 nan aswè (lè Ayiti) pou soumèt li sou platfòm nan epi depoze dokiman fizik yo.",
+          "Pou kandida lokal, ou gen jiska 30 desanm 2026 a 11:59 nan aswè (lè Ayiti) pou antre epi soumèt kandidati w sou platfòm nan, epi depoze dokiman fizik yo."
+        ],
+        "en": [
+          "New entries for president, senator and deputy are closed. If your application was already entered, you have until December 10, 2026 at 11:59 p.m. Haiti time to submit it online and file the physical documents.",
+          "Local candidates have until December 30, 2026 at 11:59 p.m. Haiti time to enter and submit applications online and file the physical documents."
+        ]
+      }
+    }
   },
   "copy": {
     "title": {
@@ -183,35 +210,11 @@
       "id": "candidate-national",
       "date": "2026-11-15",
       "label": {
-        "ht": "Fèmti enskripsyon sou entènèt: prezidan, senatè ak depite",
-        "en": "Online registration closes: president, senators and deputies"
+        "ht": "Fèmti peryòd pou antre nouvo kandidati: prezidan, senatè ak depite",
+        "en": "New application entry closes: president, senators and deputies"
       },
       "source_url": "https://cephaiti.ht/wp-content/uploads/2026/10/CALENDRIER-ACTUALISE-2026-2027.pdf#page=3",
       "source_row": "13.2",
-      "audience": "candidate",
-      "status": "scheduled"
-    },
-    {
-      "id": "candidate-local",
-      "date": "2026-11-30",
-      "label": {
-        "ht": "Fèmti enskripsyon sou entènèt: kandida lokal yo",
-        "en": "Online registration closes: local candidates"
-      },
-      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/10/CALENDRIER-ACTUALISE-2026-2027.pdf#page=3",
-      "source_row": "13.3",
-      "audience": "candidate",
-      "status": "scheduled"
-    },
-    {
-      "id": "documents-national",
-      "date": "2026-11-30",
-      "label": {
-        "ht": "Dènye jou depo dokiman: prezidan, senatè ak depite",
-        "en": "Document filing ends: president, senators and deputies"
-      },
-      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/10/CALENDRIER-ACTUALISE-2026-2027.pdf#page=3",
-      "source_row": "13.4",
       "audience": "candidate",
       "status": "scheduled"
     },
@@ -228,14 +231,38 @@
       "status": "scheduled"
     },
     {
+      "id": "documents-national",
+      "date": "2026-12-10",
+      "label": {
+        "ht": "Dènye jou pou soumèt dosye ki deja antre epi depoze dokiman: prezidan, senatè ak depite",
+        "en": "Online submission of existing entries and document filing close: president, senators and deputies"
+      },
+      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/12/MODIFICATIONS-CALENDRIER-ELECTORAL.pdf#page=1",
+      "source_row": "13.4",
+      "audience": "candidate",
+      "status": "scheduled"
+    },
+    {
       "id": "preliminary-national",
-      "date": "2026-12-15",
+      "date": "2026-12-26",
       "label": {
         "ht": "Piblikasyon lis preliminè kandida nasyonal yo",
         "en": "Preliminary national candidate list scheduled"
       },
-      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/10/CALENDRIER-ACTUALISE-2026-2027.pdf#page=3",
+      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/12/MODIFICATIONS-CALENDRIER-ELECTORAL.pdf#page=1",
       "source_row": "13.8",
+      "audience": "candidate",
+      "status": "scheduled"
+    },
+    {
+      "id": "candidate-local",
+      "date": "2026-12-30",
+      "label": {
+        "ht": "Fèmti peryòd pou antre epi soumèt kandidati lokal sou entènèt",
+        "en": "Online entry and submission close: local candidates"
+      },
+      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/12/MODIFICATIONS-CALENDRIER-ELECTORAL.pdf#page=1",
+      "source_row": "13.3",
       "audience": "candidate",
       "status": "scheduled"
     },
@@ -246,31 +273,43 @@
         "ht": "Dènye jou depo dokiman kandida lokal yo",
         "en": "Local candidate document filing ends"
       },
-      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/10/CALENDRIER-ACTUALISE-2026-2027.pdf#page=3",
+      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/12/MODIFICATIONS-CALENDRIER-ELECTORAL.pdf#page=1",
       "source_row": "13.5",
       "audience": "candidate",
       "status": "scheduled"
     },
     {
+      "id": "preliminary-local",
+      "date": "2027-01-15",
+      "label": {
+        "ht": "Piblikasyon lis preliminè kandida lokal yo",
+        "en": "Preliminary local candidate list scheduled"
+      },
+      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/12/MODIFICATIONS-CALENDRIER-ELECTORAL.pdf#page=2",
+      "source_row": "13.23",
+      "audience": "candidate",
+      "status": "scheduled"
+    },
+    {
       "id": "final-national",
-      "date": "2027-01-11",
+      "date": "2027-01-18",
       "label": {
         "ht": "Piblikasyon lis final kandida nasyonal yo",
         "en": "Final national candidate list scheduled"
       },
-      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/10/CALENDRIER-ACTUALISE-2026-2027.pdf#page=3",
+      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/12/MODIFICATIONS-CALENDRIER-ELECTORAL.pdf#page=2",
       "source_row": "13.21",
       "audience": "candidate",
       "status": "scheduled"
     },
     {
       "id": "final-local",
-      "date": "2027-02-08",
+      "date": "2027-02-09",
       "label": {
         "ht": "Piblikasyon lis final kandida lokal yo",
         "en": "Final local candidate list scheduled"
       },
-      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/10/CALENDRIER-ACTUALISE-2026-2027.pdf#page=4",
+      "source_url": "https://cephaiti.ht/wp-content/uploads/2026/12/MODIFICATIONS-CALENDRIER-ELECTORAL.pdf#page=3",
       "source_row": "13.35",
       "audience": "candidate",
       "status": "scheduled"

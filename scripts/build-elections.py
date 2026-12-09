@@ -50,6 +50,23 @@ def source_credit(lang, published=None):
     return f'<p class="election-source-credit">{label}: {name}' + (f' · {time(published, lang)}' if published else '') + '</p>'
 
 
+def candidate_amendment_credit(lang):
+    amendment = DATA['calendar'].get('candidate_amendment')
+    if not amendment:
+        return ''
+    link = anchor(amendment['url'], amendment['label'][lang])
+    return f'<p class="election-source-credit">{link} · {time(amendment["published_at"], lang)}</p>'
+
+
+def candidate_submission_note(lang):
+    notice = DATA['calendar'].get('candidate_submission_notice')
+    if not notice:
+        return ''
+    notes = ''.join(f'<p>{escape(note)}</p>' for note in notice['notes'][lang])
+    link = anchor(notice['url'], notice['label'][lang])
+    return notes + f'<p class="election-source-credit">{link} · {time(notice["published_at"], lang)}</p>'
+
+
 def freshness(lang):
     return f'''<div class="election-freshness" data-reviewed-date="{DATA['reviewed_at']}" data-stale-days="{DATA['stale_after_days']}">
 <p class="election-review-date">{text('reviewed', lang)}: {time(DATA['reviewed_at'], lang)} · KEP / CEP</p>
@@ -67,13 +84,13 @@ def summary(lang, home=False, candidate=False):
     dates = f'<p><span>{registration} · {until}</span><strong>{time(MILESTONES["voter-registration"]["date"], lang)}</strong></p><p><span>{first}</span><strong>{time(MILESTONES["first-round"]["date"], lang)}</strong></p><p><span>{second}</span><strong>{time(MILESTONES["second-round"]["date"], lang)}</strong></p>'
     if candidate:
         candidate_labels = {
-            'ht': ['Enskripsyon sou entènèt: prezidan, senatè, depite', 'Depo dokiman: prezidan, senatè, depite', 'Enskripsyon sou entènèt: lokal', 'Depo dokiman: lokal'],
-            'en': ['Online registration: president, senators, deputies', 'Document filing: president, senators, deputies', 'Online registration: local', 'Document filing: local'],
+            'ht': ['Antre nouvo kandidati: prezidan, senatè, depite', 'Soumèt dosye ki deja antre epi depoze dokiman: prezidan, senatè, depite', 'Antre epi soumèt kandidati: lokal', 'Depo dokiman: lokal'],
+            'en': ['New application entry: president, senators, deputies', 'Submit existing entries and file documents: president, senators, deputies', 'Online entry and submission: local', 'Document filing: local'],
         }
         dates = ''.join(f'<p><span>{escape(label)}</span><strong>{time(MILESTONES[id]["date"], lang)}</strong></p>' for id, label in zip(['candidate-national', 'documents-national', 'candidate-local', 'documents-local'], candidate_labels[lang]))
     return f'''<section class="election-summary{' election-summary-home' if home else ''}" aria-label="{label}">
 <p class="election-kicker">{label} · {text('scheduled', lang)}</p>
-<div class="election-summary-dates{' election-candidate-dates' if candidate else ''}">{dates}</div>
+<div class="election-summary-dates{' election-candidate-dates' if candidate else ''}">{dates}</div>{candidate_amendment_credit(lang) + candidate_submission_note(lang) if candidate else ''}
 <div class="election-actions">{anchor(hub, COPY['hub'][lang], 'election-button')} {anchor('/en/candidates/' if lang == 'en' else '/candidates/', 'Chèche kandida yo' if lang == 'ht' else 'Explore candidates', 'election-button election-button-secondary')} {anchor('/en/centres.html' if lang == 'en' else '/centres.html', COPY['find'][lang], 'election-button election-button-secondary')}</div>
 {freshness(lang)}
 </section>'''
@@ -123,7 +140,7 @@ def render_hub(lang):
 <div class="election-registration" id="enskri"><h2>{escape(MILESTONES['voter-registration']['label'][lang])}: {time(MILESTONES['voter-registration']['date'], lang)}</h2><p>{text('registration', lang)}</p><p>{text('registration_note', lang)}</p>{source_credit(lang, '2026-10-26')}</div>
 <div class="election-key-dates"><article><p class="election-kicker">{'Premye tou' if lang == 'ht' else 'First round'}</p><p class="election-big-date">{time(MILESTONES['first-round']['date'], lang)}</p><p>{'Prezidansyèl ak lejislatif' if lang == 'ht' else 'Presidential and legislative'}</p></article><article><p class="election-kicker">{'Dezyèm tou + lokal' if lang == 'ht' else 'Second round + local'}</p><p class="election-big-date">{time(MILESTONES['second-round']['date'], lang)}</p><p>{text('scheduled', lang)}</p></article></div><p class="election-muted">{text('caution', lang)} {anchor('#kalandriye', COPY['calendar_link'][lang])}</p>{audio(lang)}</div>
 <section class="election-section" aria-labelledby="resous"><h2 id="resous">{text('audience', lang)}</h2><div class="election-filter" hidden><label for="election-audience">{text('audience_label', lang)}</label><select id="election-audience">{options}</select><p id="election-filter-status" role="status" aria-live="polite"></p></div><div class="election-resources">{resources}</div></section>
-<section class="election-section" aria-labelledby="kalandriye"><h2 id="kalandriye">{text('timeline', lang)}</h2><p class="election-muted">{text('scheduled', lang)}. {text('caution', lang)}</p>{source_credit(lang, DATA['calendar']['published_at'])}<div class="election-table-wrap" role="region" aria-labelledby="kalandriye" tabindex="0"><table><thead><tr><th scope="col">{text('date', lang)}</th><th scope="col">{text('milestone', lang)}</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<section class="election-section" aria-labelledby="kalandriye"><h2 id="kalandriye">{text('timeline', lang)}</h2><p class="election-muted">{text('scheduled', lang)}. {text('caution', lang)}</p>{source_credit(lang, DATA['calendar']['published_at'])}{candidate_amendment_credit(lang)}{candidate_submission_note(lang)}<div class="election-table-wrap" role="region" aria-labelledby="kalandriye" tabindex="0"><table><thead><tr><th scope="col">{text('date', lang)}</th><th scope="col">{text('milestone', lang)}</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <section class="election-section" aria-labelledby="aktyalite"><h2 id="aktyalite">{text('updates', lang)}</h2>{updates}</section>
 <section class="election-section election-faq" aria-labelledby="kesyon"><h2 id="kesyon">{text('questions', lang)}</h2>{faqs}</section>
 <section class="election-section"><h2>{text('learn', lang)}</h2><div class="election-actions">{anchor(local('voting.html'), 'Vòt' if lang == 'ht' else 'Voting')}{anchor(local('candidates.html'), 'Kandida' if lang == 'ht' else 'Candidates')}{anchor(local('electoral-process.html'), 'Pwosesis elektoral' if lang == 'ht' else 'Electoral process')}{anchor(local('diaspora.html'), 'Dyaspora' if lang == 'ht' else 'Diaspora')}{anchor(local('glossary.html'), 'Diksyonè politik' if lang == 'ht' else 'Political dictionary')}</div><div class="election-actions election-share"><button type="button" class="election-button election-button-secondary election-print" hidden>{text('print', lang)}</button>{anchor('https://wa.me/?text=' + quote(SITE + ('en/' if lang == 'en' else ''), safe=''), COPY['share'][lang], 'election-button election-button-secondary')}</div></section><p class="election-disclaimer">{text('disclaimer', lang)}</p></div></main>{footer}<script src="/script.js?v=8"></script><script src="/elections.js?v=2"></script><script src="/koute.js?v=2"></script></body></html>
